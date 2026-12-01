@@ -1,25 +1,35 @@
 import Link from 'next/link';
+import { Diamond } from './Ornaments';
 
-type FooterLink = { href: string; label: string };
-
-// Shared footer. Pass the nav links that make sense for the current page.
-export default function SiteFooter({ links }: { links: FooterLink[] }) {
+export default function SiteFooter() {
   return (
-    <footer className="footer">
-      <div className="footer-brand">UNCLE&apos;S</div>
-      <div className="footer-sub">Panuozzo &amp; Sandwiches</div>
-      <div className="footer-trio">
-        Freshly Baked Daily<span className="footer-diamond">◆</span>Premium Ingredients
-        <br />
-        North Shields · NE30
+    <footer className="foot">
+      <div className="foot-top wrap">
+        <div>
+          <div className="foot-brand">UNCLE&apos;S</div>
+          <div className="caps">Panuozzo &amp; Sandwiches</div>
+        </div>
+        <nav className="foot-nav" aria-label="Footer">
+          <Link href="/">Menu</Link>
+          <Link href="/about">About</Link>
+          <Link href="/team">Team</Link>
+          <Link href="/contact">Visit</Link>
+        </nav>
+        <div className="foot-trio caps">
+          Freshly baked daily <Diamond /> Premium ingredients
+          <br />
+          North Shields · NE30
+        </div>
       </div>
-      <nav className="footer-nav">
-        {links.map((link) => (
-          <Link key={link.href} href={link.href}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="foot-giant" aria-hidden="true">
+        UNCLE&apos;S
+      </div>
+      <div className="foot-base wrap caps">
+        <span>© {new Date().getFullYear()} Uncle&apos;s</span>
+        <a href="https://tompeacock.co.uk" target="_blank" rel="noopener">
+          Site by Tom Peacock Studios
+        </a>
+      </div>
     </footer>
   );
 }

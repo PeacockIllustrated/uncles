@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
-import PageHeader from '@/components/customer/PageHeader';
+import Link from 'next/link';
+import PageHero from '@/components/customer/PageHero';
+import Visit from '@/components/customer/Visit';
 import SiteFooter from '@/components/customer/SiteFooter';
+import { Diamond } from '@/components/customer/Ornaments';
 import { getSettings } from '@/lib/menu';
 
 export const metadata: Metadata = {
-  title: "About — Uncle's Panuozzo & Sandwiches",
+  title: "About · Uncle's Panuozzo & Sandwiches",
   description:
     'A family-run Italian takeaway in North Shields. Panuozzo and sandwiches, baked fresh every day.',
 };
@@ -15,56 +18,33 @@ export default async function AboutPage() {
   const settings = await getSettings();
 
   return (
-    <main className="stage">
-      <PageHeader marker="About" />
+    <main className="site">
+      <PageHero eyebrow="Our story" title="About" line="A family-run Italian kitchen in North Shields" />
 
-      <div className="section-band">
-        <span className="section-line left" />
-        <span className="section-band-diamond">◆</span>
-        <span className="section-title">About</span>
-        <span className="section-band-diamond">◆</span>
-        <span className="section-line right" />
-      </div>
-
-      <div className="prose">
-        <p>
-          Uncle&apos;s is a family-run Italian kitchen in North Shields, serving the panuozzo: a
-          soft oven-baked bread from southern Italy, baked fresh through the day and filled to
-          order.
-        </p>
-        <p>
-          Prosciutto crudo, stracciatella, mortadella al pistachio, grilled Mediterranean
-          vegetables. Simple Italian ingredients, treated with care. Alongside the panuozzi we pour
-          proper Italian coffee and finish with tiramisu and cannoli.
-        </p>
-      </div>
-
-      <div className="section-band">
-        <span className="section-line left" />
-        <span className="section-band-diamond">◆</span>
-        <span className="section-title">Find Us</span>
-        <span className="section-band-diamond">◆</span>
-        <span className="section-line right" />
-      </div>
-
-      <div className="info-list">
-        <div className="info-row">
-          <span className="info-label">Location</span>
-          <span className="info-value">North Shields · {settings.postcode ?? 'NE30'}</span>
+      <section className="intro wrap">
+        <div className="intro-lead" data-reveal>
+          <span className="caps intro-eyebrow">
+            <Diamond /> Uncle&apos;s
+          </span>
+          <p className="intro-big">
+            Uncle&apos;s is a family-run Italian kitchen in North Shields, serving the panuozzo: a soft
+            oven-baked bread from southern Italy, <em>baked fresh through the day and filled to order.</em>
+          </p>
         </div>
-        <div className="info-row">
-          <span className="info-label">Hours</span>
-          <span className="info-value muted">Opening hours coming soon</span>
+        <div className="intro-side" data-reveal>
+          <p>
+            Prosciutto crudo, stracciatella, mortadella al pistachio, grilled Mediterranean vegetables.
+            Simple Italian ingredients, treated with care. Alongside the panuozzi we pour proper Italian
+            coffee and finish with tiramisu and cannoli.
+          </p>
+          <Link href="/#menu" className="link-arrow caps">
+            See the menu <span aria-hidden="true">→</span>
+          </Link>
         </div>
-      </div>
+      </section>
 
-      <SiteFooter
-        links={[
-          { href: '/', label: 'Menu' },
-          { href: '/team', label: 'Team' },
-          { href: '/contact', label: 'Contact' },
-        ]}
-      />
+      <Visit settings={settings} />
+      <SiteFooter />
     </main>
   );
 }

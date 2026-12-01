@@ -62,3 +62,47 @@ export async function getSettings(): Promise<Settings> {
   }
   return data as unknown as Settings;
 }
+
+export interface NewsPost {
+  id: string;
+  title: string;
+  body: string | null;
+}
+
+// Published news from the admin ("Closed Sunday for staff training"). RLS only
+// returns posts that are published and inside their start/end window.
+export async function getNews(): Promise<NewsPost[]> {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('uncles_news')
+    .select('id, title, body')
+    .eq('published', true)
+    .order('created_at', { ascending: false })
+    .limit(3);
+  if (error || !data) return [];
+  return data as NewsPost[];
+}
+
+export const DAYS: { key: string; label: string }[] = [
+  { key: 'mon', label: 'Monday' },
+  { key: 'tue', label: 'Tuesday' },
+  { key: 'wed', label: 'Wednesday' },
+  { key: 'thu', label: 'Thursday' },
+  { key: 'fri', label: 'Friday' },
+  { key: 'sat', label: 'Saturday' },
+  { key: 'sun', label: 'Sunday' },
+];
+
+// Opening hours as ordered rows, or [] when Roma has not set any yet.
+export function hoursRows(settings: Settings): { label: string; value: string }[] {
+  const h = (settings.opening_hours ?? null) as Record<string, string> | null;
+  if (!h) return [];
+  return DAYS.filter((d) => h[d.key]?.trim()).map((d) => ({ label: d.label, value: h[d.key].trim() }));
+}
+
+export function mapQuery(settings: Settings): string {
+  return [settings.address_line1, settings.address_line2, 'North Shields', settings.postcode ?? 'NE30']
+    .filter(Boolean)
+    .join(', ');
+}

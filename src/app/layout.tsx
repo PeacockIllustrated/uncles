@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import AmbientBackground from '@/components/customer/AmbientBackground';
 import SiteNav from '@/components/customer/SiteNav';
+import Reveal from '@/components/customer/Reveal';
 import './globals.css';
+import './site.css';
 
 const display = Cormorant_Garamond({
   subsets: ['latin'],
@@ -24,10 +26,10 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://uncles.onesign.io'),
-  title: "Uncle's — Panuozzo & Sandwiches",
+  title: "Uncle's · Panuozzo & Sandwiches",
   description,
   openGraph: {
-    title: "Uncle's — Panuozzo & Sandwiches",
+    title: "Uncle's · Panuozzo & Sandwiches",
     description,
     type: 'website',
     locale: 'en_GB',
@@ -39,7 +41,6 @@ export const viewport: Viewport = {
   themeColor: '#13241D',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AmbientBackground />
         <SiteNav />
+        <Reveal />
         {children}
       </body>
     </html>

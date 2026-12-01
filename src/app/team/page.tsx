@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import PageHeader from '@/components/customer/PageHeader';
+import PageHero from '@/components/customer/PageHero';
+import { Diamond } from '@/components/customer/Ornaments';
 import SiteFooter from '@/components/customer/SiteFooter';
 
 export const metadata: Metadata = {
-  title: "Team — Uncle's Panuozzo & Sandwiches",
+  title: "Team · Uncle's Panuozzo & Sandwiches",
   description: 'The family behind Uncle\'s in North Shields.',
 };
 
@@ -35,47 +36,37 @@ const TEAM: Member[] = [
 
 export default function TeamPage() {
   return (
-    <main className="stage">
-      <PageHeader marker="Team" />
+    <main className="site">
+      <PageHero eyebrow="The family" title="Team" line="The same hands, morning to close" />
 
-      <div className="section-band">
-        <span className="section-line left" />
-        <span className="section-band-diamond">◆</span>
-        <span className="section-title">Our Team</span>
-        <span className="section-band-diamond">◆</span>
-        <span className="section-line right" />
-      </div>
+      <section className="intro wrap">
+        <div className="intro-lead" data-reveal>
+          <p className="intro-big">
+            Uncle&apos;s is family-run. The same hands bake the bread each morning, pull the coffee,
+            and <em>look after the counter through the day.</em>
+          </p>
+        </div>
+      </section>
 
-      <div className="prose">
-        <p>
-          Uncle&apos;s is family-run. The same hands bake the bread each morning, pull the coffee,
-          and look after the counter through the day.
-        </p>
-      </div>
-
-      <div className="team">
-        {TEAM.map((member) => (
-          <div
-            className={`team-card${member.placeholder ? ' placeholder' : ''}`}
+      <section className="team wrap">
+        {TEAM.map((member, i) => (
+          <article
+            className={`team-card${member.placeholder ? ' ph' : ''}`}
             key={member.name}
+            data-reveal
+            style={{ ['--d' as string]: `${i * 90}ms` }}
           >
-            <div className="team-avatar">{member.initial}</div>
-            <div>
-              <div className="team-name">{member.name}</div>
-              <div className="team-role">{member.role}</div>
-              <div className="team-line">{member.line}</div>
-            </div>
-          </div>
+            <span className="dolce-dia l" aria-hidden="true" />
+            <span className="dolce-dia r" aria-hidden="true" />
+            <div className="team-mono">{member.initial === '◆' ? <Diamond /> : member.initial}</div>
+            <span className="caps">{member.role}</span>
+            <h2 className="team-name">{member.name}</h2>
+            <p className="team-line">{member.line}</p>
+          </article>
         ))}
-      </div>
+      </section>
 
-      <SiteFooter
-        links={[
-          { href: '/', label: 'Menu' },
-          { href: '/about', label: 'About' },
-          { href: '/contact', label: 'Contact' },
-        ]}
-      />
+      <SiteFooter />
     </main>
   );
 }
