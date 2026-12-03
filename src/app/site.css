@@ -2,8 +2,7 @@
    UNCLE'S customer site
    Idea: an Italian deli front. Striped mallard and cream awning,
    gilded sign on a mallard fascia, the menu printed on cream paper.
-   Locked tokens live in globals.css. Outlined type appears only in the
-   feature bands, masked to the food photo (see Feature.tsx).
+   Locked tokens live in globals.css. No outlined or stroked type anywhere.
    ===================================================== */
 
 :root {
@@ -460,17 +459,20 @@
   align-items: center;
   padding: clamp(20px, 3vw, 44px);
 }
-.anat-fig svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.anat-photo {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--green-mid);
+  outline: 1px solid var(--gold-line);
+  outline-offset: 6px;
 }
-.anat-l {
-  animation: drop 0.5s var(--ease) both;
-  animation-delay: calc(var(--i) * 55ms);
+.anat-photo img {
+  object-fit: cover;
+  animation: ph-in 0.7s var(--ease) both;
 }
-@keyframes drop {
-  from { opacity: 0; transform: translateY(-26px); }
+@keyframes ph-in {
+  from { opacity: 0.2; transform: scale(1.05); }
   to { opacity: 1; transform: none; }
 }
 .anat-name {
@@ -1035,6 +1037,9 @@
   line-height: 0.92;
   color: var(--gold);
 }
+.visit-place.sm {
+  font-size: clamp(40px, 5vw, 64px);
+}
 .visit-place span {
   display: block;
   margin-top: 8px;
@@ -1109,76 +1114,6 @@
   }
 }
 
-/* ---------- interior pages ---------- */
-.phero {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(56px, 8vw, 120px) var(--g) clamp(40px, 6vw, 80px);
-  text-align: center;
-}
-.phero-t {
-  margin-top: 18px;
-  font-weight: 700;
-  font-size: clamp(60px, 10vw, 150px);
-  line-height: 0.92;
-  animation: up 0.8s var(--ease) both;
-}
-.phero-l {
-  margin-top: 18px;
-  font-style: italic;
-  font-size: clamp(20px, 2vw, 26px);
-  color: var(--cream-soft);
-}
-
-.team {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 0 var(--g) clamp(72px, 9vw, 120px);
-}
-.team-card {
-  padding: 40px 32px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  background: var(--paper);
-  color: var(--ink);
-}
-.team-card .caps {
-  color: var(--gold-ink);
-}
-.team-mono {
-  position: relative;
-  width: 90px;
-  height: 90px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 10px;
-  font-weight: 700;
-  font-size: 42px;
-  color: var(--ink);
-}
-.team-mono::before {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid var(--gold-ink);
-  transform: rotate(45deg);
-}
-.team-name {
-  font-weight: 700;
-  font-size: 44px;
-  line-height: 1;
-}
-.team-line {
-  font-style: italic;
-  font-size: 19px;
-  color: var(--ink-soft);
-  max-width: 22em;
-}
-
-/* ---------- footer ---------- */
 .foot {
   position: relative;
   background: var(--green-deep);
@@ -1441,8 +1376,8 @@
 
 /* =====================================================
    Feature bands, after the Instagram set.
-   A .stage is a size container: every coordinate inside is in cqw, so the
-   word, the cutout and the masked outline scale as one piece.
+    A .stage is a size container: every coordinate inside is in cqw, so the
+   word and the cutout scale as one piece.
    ===================================================== */
 .stage {
   position: relative;
@@ -1474,26 +1409,6 @@
 .cut img {
   filter: drop-shadow(0 3cqw 3cqw rgba(0, 0, 0, 0.5));
 }
-/* the outline copy, cut to the food's alpha at the exact box of .cut */
-.ol {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  -webkit-mask-image: var(--m);
-  mask-image: var(--m);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: calc(var(--w) * 1cqw) auto;
-  mask-size: calc(var(--w) * 1cqw) auto;
-  -webkit-mask-position: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
-  mask-position: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
-}
-.ol .wd,
-.ol .wd em {
-  color: transparent;
-  -webkit-text-stroke: max(1px, var(--sw, 0.22cqw)) var(--sc, var(--cream));
-}
-
 /* lockup: UNCLE'S over a small caps line between diamonds */
 .lock {
   display: inline-flex;
@@ -1592,7 +1507,6 @@
   font-size: 16.4cqw;
   letter-spacing: 0.01em;
   color: var(--cream);
-  --sw: 0.2cqw;
 }
 .hero2-copy {
   position: relative;
@@ -1752,7 +1666,6 @@
   font-weight: 700;
   font-size: 52cqw;
   color: var(--gold);
-  --sw: 0.28cqw;
 }
 .fb-tre .fb-art {
   max-width: 560px;
@@ -1772,7 +1685,6 @@
   font-size: 32cqw;
   line-height: 0.84;
   color: var(--gold);
-  --sw: 0.26cqw;
 }
 .fb-dolce .fb-art {
   max-width: 440px;
@@ -1803,8 +1715,6 @@
   line-height: 0.86;
   letter-spacing: -0.02em;
   color: var(--ink);
-  --sw: 0.2cqw;
-  --sc: var(--ink);
 }
 .w-buon em {
   font-weight: 500;
@@ -1856,8 +1766,6 @@
   font-size: 27cqw;
   letter-spacing: -0.02em;
   color: var(--ink);
-  --sw: 0.16cqw;
-  --sc: var(--ink);
 }
 .st-tira .cut img {
   filter: drop-shadow(0 3cqw 3cqw rgba(19, 36, 29, 0.32));
@@ -1998,5 +1906,448 @@
   }
   .fb-tira .fb-art {
     margin-right: calc(-1 * (var(--g) + 8px + max(0px, (100vw - var(--max)) / 2)));
+  }
+}
+
+/* ---------- menu thumbnails ---------- */
+.pz-row.has-ph {
+  grid-template-columns: 112px minmax(0, 1fr) 260px;
+  gap: 28px;
+}
+.pz-ph {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--paper-2);
+  outline: 1px solid rgba(138, 107, 62, 0.55);
+  outline-offset: 3px;
+}
+.pz-ph img {
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .pz-row.has-ph {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px 18px;
+    align-items: start;
+  }
+  .pz-row.has-ph .pz-prices {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- interior pages: photo opener ---------- */
+.ph2 {
+  overflow-x: clip;
+  padding: clamp(40px, 7vw, 100px) 0 clamp(72px, 9vw, 130px);
+}
+.ph2-in {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--g);
+  display: grid;
+  gap: clamp(44px, 6vw, 88px);
+  align-items: center;
+}
+.ph2-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ph2-t {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: clamp(62px, 10vw, 148px);
+  line-height: 0.92;
+  animation: rise 1.1s var(--ease) both;
+}
+.ph2-rule {
+  display: block;
+  width: 96px;
+  height: 1px;
+  margin-top: 28px;
+  background: var(--gold);
+  animation: draw 1.2s var(--ease) 0.4s both;
+}
+.ph2-l {
+  margin-top: 22px;
+  max-width: 22em;
+  font-style: italic;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.35;
+  color: var(--cream-soft);
+  animation: rise 1s var(--ease) 0.2s both;
+}
+.ph2-addr {
+  display: block;
+}
+.ph2 .hero-cta {
+  justify-content: center;
+}
+.ph2 .open-now {
+  margin-top: 22px;
+}
+.ph2-fig {
+  width: min(100% - 14px, 460px);
+  margin: 0 auto;
+  animation: lift 1.5s var(--ease) both;
+}
+@media (min-width: 960px) {
+  .ph2-in {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .ph2-copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .ph2 .hero-cta {
+    justify-content: flex-start;
+  }
+  .ph2-rule {
+    transform-origin: left;
+  }
+  .ph2-fig {
+    width: 100%;
+    max-width: 500px;
+    justify-self: end;
+  }
+}
+
+/* a photo in a hairline frame, offset behind it */
+.pf {
+  position: relative;
+  margin: 0;
+}
+.pf-box {
+  position: relative;
+}
+.pf-back {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold-line);
+  transform: translate(14px, 14px);
+}
+.pf-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--green-mid);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.pf-img img {
+  object-fit: cover;
+}
+.ph2 .pf-img img {
+  animation: drift 18s ease-in-out 1.5s infinite alternate;
+}
+.pf figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--gold);
+}
+.pf figcaption .dia {
+  width: 5px;
+  height: 5px;
+}
+.fb-cream .pf-back {
+  border-color: rgba(138, 107, 62, 0.55);
+}
+.fb-cream .pf-img {
+  box-shadow: 0 30px 60px -26px rgba(19, 36, 29, 0.45);
+}
+
+/* chapter: photo plus a big line */
+.chap-fig {
+  width: min(100% - 14px, 440px);
+  margin: 0 auto;
+}
+.chap-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.chap-t {
+  margin-top: 16px;
+  max-width: 17em;
+  font-weight: 500;
+  font-size: clamp(32px, 3.6vw, 54px);
+  line-height: 1.12;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.chap-t em {
+  font-style: italic;
+  color: var(--gold);
+}
+.fb-cream .chap-t {
+  color: var(--ink);
+}
+.fb-cream .chap-t em {
+  color: #1c4434;
+}
+.chap-p {
+  max-width: 30em;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--cream-soft);
+}
+.fb-cream .chap-p {
+  color: var(--ink-soft);
+}
+.chap .lock {
+  margin-top: 44px;
+}
+@media (min-width: 960px) {
+  .chap .fb-in {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(56px, 7vw, 110px);
+  }
+  .chap.flip .fb-in {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .chap.flip .chap-fig {
+    order: 2;
+  }
+  .chap-fig {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+  }
+  .chap-copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .chap .lock {
+    align-items: flex-start;
+  }
+}
+
+/* family: empty frames waiting for faces */
+.soon .fb-in {
+  justify-items: center;
+  text-align: center;
+}
+.soon-t {
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1;
+  color: var(--cream);
+}
+.soon-t em {
+  font-weight: 500;
+  color: var(--gold);
+}
+.soon-l {
+  margin-top: 18px;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--cream-soft);
+}
+.soon-wall {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 40px);
+}
+.soon-f {
+  aspect-ratio: 4 / 5;
+  padding: clamp(5px, 0.8vw, 9px);
+  border: 1px solid var(--gold-line);
+}
+.soon-in {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 1px solid var(--gold-faint);
+  background: radial-gradient(circle at 50% 42%, rgba(199, 160, 106, 0.1), transparent 70%);
+  color: var(--gold);
+}
+.soon-in .dia {
+  width: 10px;
+  height: 10px;
+}
+@media (max-width: 560px) {
+  .soon-in .caps {
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* visit: good to know */
+.facts-l {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.facts-l li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px clamp(12px, 2vw, 28px);
+  text-align: center;
+}
+.facts-l li + li {
+  border-left: 1px solid rgba(138, 107, 62, 0.4);
+}
+.facts-l .dia {
+  width: 8px;
+  height: 8px;
+  color: var(--gold-ink);
+}
+.facts-l h2 {
+  font-weight: 600;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1;
+  color: var(--ink);
+}
+.facts-l p {
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+@media (max-width: 900px) {
+  .facts-l {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .facts-l li:nth-child(odd) {
+    border-left: 0;
+  }
+}
+
+/* ---------- motion ----------
+   CSS keyframes on load, IntersectionObserver reveals (.rv is set by JS, so
+   with no JS nothing is hidden), and a tiny scroll parallax on band cutouts.
+   All of it switches off under prefers-reduced-motion. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lift {
+  from { transform: translateY(6%); }
+  to { transform: none; }
+}
+@keyframes drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes pop {
+  from { transform: rotate(45deg) scale(0); }
+  to { transform: rotate(45deg) scale(1); }
+}
+
+/* hero: the word and the food rise at different speeds, then the food drifts */
+.st-hero .w-pan {
+  animation: rise 1.3s var(--ease) 0.15s both;
+}
+.st-hero .cut {
+  animation: lift 1.7s var(--ease) both;
+}
+.st-hero .cut img {
+  transform-origin: 50% 85%;
+  animation: drift 16s ease-in-out 1.7s infinite alternate;
+}
+.st-eyebrow {
+  animation: rise 0.9s var(--ease) 0.5s both;
+}
+.lock-hero .lock-sub {
+  animation: rise 0.9s var(--ease) 0.25s both;
+}
+.lock-hero .lock-sub .dia,
+.hero-eyebrow .dia {
+  animation: pop 0.8s var(--ease) 0.8s both;
+}
+
+/* bands: cutouts drift with scroll, the word rises in behind them */
+.fb .cut {
+  transform: translate3d(0, var(--py, 0px), 0);
+}
+.fb .cut[data-par] {
+  will-change: transform;
+}
+.rv .fb-art .wd {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s var(--ease) 0.15s, transform 1.5s var(--ease) 0.15s;
+}
+.rv .fb-art.in .wd {
+  opacity: 1;
+  transform: none;
+}
+.rv [data-reveal] .fb-rule {
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease) 0.35s;
+}
+.rv [data-reveal].in .fb-rule {
+  transform: none;
+}
+.rv [data-reveal] .lock-sub .dia {
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.7s var(--ease) 0.7s;
+}
+.rv [data-reveal].in .lock-sub .dia {
+  transform: rotate(45deg) scale(1);
+}
+.rv [data-reveal] .pz-ph img {
+  transform: scale(1.14);
+  transition: transform 1.4s var(--ease) calc(var(--d, 0ms) + 0.1s);
+}
+.rv [data-reveal].in .pz-ph img {
+  transform: none;
+}
+.rv .soon-f[data-reveal] .dia {
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.8s var(--ease) calc(var(--d, 0ms) + 0.4s);
+}
+.rv .soon-f[data-reveal].in .dia {
+  transform: rotate(45deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb .cut {
+    transform: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .pf figcaption {
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (max-width: 900px) {
+  .anat-photo {
+    aspect-ratio: 1;
+  }
+}
+.fb-dolce .fb-art {
+  padding-bottom: 24px;
+}
+@media (max-width: 420px) {
+  .pz-row.has-ph {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .pz-row.has-ph .pz-name {
+    font-size: clamp(27px, 8.6vw, 36px);
   }
 }

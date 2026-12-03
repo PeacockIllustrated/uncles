@@ -2,11 +2,8 @@ import Image from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
 
 // The type-behind-food device from the Instagram set. A stage is a container
-// that sizes everything in cqw, so the word, the cutout and the outline mask
-// all scale together and never drift apart.
-//
-// Layer order: filled word, cutout photo, then an outline copy of the word
-// masked to the cutout's alpha. The outline only shows where it crosses food.
+// that sizes everything in cqw, so the word and the cutout scale together.
+// Layer order: the word, then the food in front of it.
 
 export type Place = { x: number; y: number; w: number };
 
@@ -29,25 +26,18 @@ export function Cut({
   alt,
   sizes,
   priority = false,
+  drift = 0,
 }: {
   img: Img;
   place: Place;
   alt: string;
   sizes: string;
   priority?: boolean;
+  drift?: number; // scroll parallax travel in px, 0 for none
 }) {
   return (
-    <div className="cut" style={at(place, { '--cr': `${img.w} / ${img.h}` })}>
+    <div className="cut" data-par={drift || undefined} style={at(place, { '--cr': `${img.w} / ${img.h}` })}>
       <Image src={`/social/${img.name}.webp`} alt={alt} fill sizes={sizes} priority={priority} quality={78} />
-    </div>
-  );
-}
-
-// Same box as the Cut, so the mask lands exactly on the food.
-export function Outline({ img, place, children }: { img: Img; place: Place; children: ReactNode }) {
-  return (
-    <div className="ol" aria-hidden="true" style={at(place, { '--m': `url(/social/${img.name}-mask.webp)` })}>
-      {children}
     </div>
   );
 }

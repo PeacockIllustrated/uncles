@@ -1,4 +1,6 @@
+import Image from 'next/image';
 import { formatPrice } from '@/lib/format';
+import { ITEM_PHOTOS } from '@/lib/photos';
 import type { MenuSection } from '@/lib/types';
 import { Diamond } from './Ornaments';
 import MenuIndex from './MenuIndex';
@@ -28,22 +30,41 @@ function Panuozzi({ section, n }: { section: MenuSection; n: number }) {
         <SizeToggle labels={labels} />
       </Head>
       <div className="pz">
-        {rows.map((item) => (
-          <article className="pz-row" key={item.slug} data-reveal>
-            <div className="pz-main">
-              <h3 className="pz-name">{item.name}</h3>
-              {item.description ? <p className="pz-desc">{item.description}</p> : null}
-            </div>
-            <div className="pz-prices">
-              {item.sizes.map((s) => (
-                <div className="pz-p" data-s={sz(s.size_label)} key={s.size_label ?? 'x'}>
-                  <span className="pz-l">{s.size_label}</span>
-                  <span className="pz-a">{formatPrice(s.price_pence)}</span>
+        {rows.map((item, i) => {
+          const photo = ITEM_PHOTOS[item.slug];
+          return (
+            <article
+              className={`pz-row${photo ? ' has-ph' : ''}`}
+              key={item.slug}
+              data-reveal
+              style={{ ['--d' as string]: `${i * 70}ms` }}
+            >
+              {photo ? (
+                <div className="pz-ph">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 761px) 112px, 84px"
+                    style={{ objectPosition: photo.pos }}
+                  />
                 </div>
-              ))}
-            </div>
-          </article>
-        ))}
+              ) : null}
+              <div className="pz-main">
+                <h3 className="pz-name">{item.name}</h3>
+                {item.description ? <p className="pz-desc">{item.description}</p> : null}
+              </div>
+              <div className="pz-prices">
+                {item.sizes.map((s) => (
+                  <div className="pz-p" data-s={sz(s.size_label)} key={s.size_label ?? 'x'}>
+                    <span className="pz-l">{s.size_label}</span>
+                    <span className="pz-a">{formatPrice(s.price_pence)}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+          );
+        })}
       </div>
       {dolce ? (
         <div className="dolce" data-reveal>
@@ -69,9 +90,9 @@ function Panuozzi({ section, n }: { section: MenuSection; n: number }) {
   );
 }
 
-function List({ section, n }: { section: MenuSection; n: number }) {
+function List({ section, n, d = 0 }: { section: MenuSection; n: number; d?: number }) {
   return (
-    <section className="msec col" id={section.slug} data-reveal>
+    <section className="msec col" id={section.slug} data-reveal style={{ ['--d' as string]: `${d * 90}ms` }}>
       <Head section={section} n={n} />
       <ul className="lr">
         {section.items.map((item) => (
@@ -164,14 +185,28 @@ export default function Menu({
   let out: React.ReactNode[] = [];
   let cols: React.ReactNode[] = [];
   const flush = () => {
-    if (cols.length) out.push(<div className={`cols n${cols.length}`} key={`c${out.length}`}>{cols}</div>);
+    if (cols.length)
+      out.push(
+        <div className={`cols n${cols.length}`} key={`c${out.length}`}>
+          {cols}
+        </div>,
+      );
     cols = [];
   };
   const cut = (band: React.ReactNode, key: string) => {
     flush();
-    if (out.length) parts.push(<div className={`paper-in${parts.length ? ' cont' : ''} brk`} key={`p${key}`}>{out}</div>);
+    if (out.length)
+      parts.push(
+        <div className={`paper-in${parts.length ? ' cont' : ''} brk`} key={`p${key}`}>
+          {out}
+        </div>,
+      );
     out = [];
-    parts.push(<div className="ilude" key={key}>{band}</div>);
+    parts.push(
+      <div className="ilude" key={key}>
+        {band}
+      </div>,
+    );
   };
   out.push(
     <div className="paper-head" data-reveal key="head">
@@ -186,11 +221,16 @@ export default function Menu({
     if (s.slug === 'panuozzi') (flush(), out.push(<Panuozzi key={s.slug} section={s} n={n} />));
     else if (s.layout_hint === 'grid') (flush(), out.push(<Extras key={s.slug} section={s} n={n} />));
     else if (s.layout_hint === 'feature') (flush(), out.push(<Desserts key={s.slug} section={s} n={n} />));
-    else cols.push(<List key={s.slug} section={s} n={n} />);
+    else cols.push(<List key={s.slug} section={s} n={n} d={cols.length} />);
     if (breaks[`after:${s.slug}`]) cut(breaks[`after:${s.slug}`], `a-${s.slug}`);
   });
   flush();
-  if (out.length) parts.push(<div className={`paper-in${parts.length ? ' cont' : ''}`} key="pend">{out}</div>);
+  if (out.length)
+    parts.push(
+      <div className={`paper-in${parts.length ? ' cont' : ''}`} key="pend">
+        {out}
+      </div>,
+    );
 
   return (
     <div className="paper" id="menu">

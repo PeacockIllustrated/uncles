@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Diamond } from './Ornaments';
-import { Cut, FrameLine, IMG, Lockup, Outline, Stage, type Place } from './Feature';
+import { Cut, FrameLine, IMG, Lockup, Stage, type Place } from './Feature';
 
 // Feature bands, after the Instagram set. Copy only states what we know:
 // baked fresh daily, Italian meats, filled to order, eat in or take away,
 // 34 Spence Terrace. No items, prices or offers live here; the menu does that.
 
-const TRE: Place = { x: 14, y: 18, w: 72 };
+const TRE: Place = { x: 18, y: 29, w: 64 };
 
 export function TreBand() {
   return (
@@ -16,14 +16,11 @@ export function TreBand() {
       <div className="fb-in">
         <Lockup className="lock-sm fb-lock-top" />
         <div data-reveal className="fb-art">
-          <Stage ratio="100 / 99" className="st-tre">
+          <Stage ratio="100 / 102" className="st-tre">
             <div className="wd w-tre" aria-hidden="true">
               TRE
             </div>
-            <Cut img={IMG.tre} place={TRE} alt="Three panuozzo halves, wrapped in Uncle's paper" sizes="(min-width: 960px) 36vw, 72vw" />
-            <Outline img={IMG.tre} place={TRE}>
-              <div className="wd w-tre">TRE</div>
-            </Outline>
+            <Cut drift={28} img={IMG.tre} place={TRE} alt="Three panuozzo halves, wrapped in Uncle's paper" sizes="(min-width: 960px) 32vw, 64vw" />
           </Stage>
         </div>
         <div className="fb-copy" data-reveal>
@@ -55,15 +52,7 @@ export function DolceBand() {
               LC
               <br />E
             </div>
-            <Cut img={IMG.cannolo} place={CANNOLO} alt="A cannolo from Uncle's" sizes="(min-width: 960px) 18vw, 41vw" />
-            <Outline img={IMG.cannolo} place={CANNOLO}>
-              <div className="wd w-dolce">
-                DO
-                <br />
-                LC
-                <br />E
-              </div>
-            </Outline>
+            <Cut drift={24} img={IMG.cannolo} place={CANNOLO} alt="A cannolo from Uncle's" sizes="(min-width: 960px) 18vw, 41vw" />
           </Stage>
         </div>
         <div className="fb-copy" data-reveal>
@@ -98,14 +87,7 @@ export function BuongiornoBand() {
               <em>giorno,</em>
               <span className="sr-only"> North Shields.</span>
             </h2>
-            <Cut img={IMG.buongiorno} place={BUON} alt="Two panuozzo halves filled with mortadella and rocket" sizes="(min-width: 960px) 40vw, 68vw" />
-            <Outline img={IMG.buongiorno} place={BUON}>
-              <div className="wd w-buon">
-                Buon
-                <br />
-                <em>giorno,</em>
-              </div>
-            </Outline>
+            <Cut drift={20} img={IMG.buongiorno} place={BUON} alt="Two panuozzo halves filled with mortadella and rocket" sizes="(min-width: 960px) 40vw, 68vw" />
           </Stage>
         </div>
         <div className="fb-copy" data-reveal>
@@ -147,10 +129,7 @@ export function TiramisuBand() {
             <div className="wd w-tira" aria-hidden="true">
               Tiramisu
             </div>
-            <Cut img={IMG.tiramisu} place={TIRA} alt="Two tiramisu from Uncle's, dusted with cocoa" sizes="(min-width: 960px) 36vw, 65vw" />
-            <Outline img={IMG.tiramisu} place={TIRA}>
-              <div className="wd w-tira">Tiramisu</div>
-            </Outline>
+            <Cut drift={28} img={IMG.tiramisu} place={TIRA} alt="Two tiramisu from Uncle's, dusted with cocoa" sizes="(min-width: 960px) 36vw, 65vw" />
           </Stage>
         </div>
       </div>
@@ -185,7 +164,7 @@ export function AnatomyBand() {
             {PARTS.map((p) => (
               <g key={p.n}>
                 <path d={`M${p.from[0]} ${p.from[1]} L${p.dot[0]} ${p.dot[1]}`} />
-                <circle cx={p.dot[0]} cy={p.dot[1]} r="9" />
+                <circle cx={p.dot[0]} cy={p.dot[1]} r="12" />
               </g>
             ))}
           </svg>

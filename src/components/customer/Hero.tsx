@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Diamond } from './Ornaments';
 import OpenNow from './OpenNow';
-import { Cut, IMG, Lockup, Outline, Stage } from './Feature';
+import { Cut, IMG, Lockup, Stage } from './Feature';
 
 const FULL = { x: 0, y: 0, w: 100 };
 
@@ -30,9 +30,6 @@ export default function Hero({ hours }: { hours: Record<string, string> | null }
             PANUOZZO
           </div>
           <Cut img={IMG.heroCut} place={FULL} priority alt="A panuozzo from Uncle's, cut and stacked" sizes="(min-width: 960px) 60vw, 100vw" />
-          <Outline img={IMG.heroCut} place={FULL}>
-            <div className="wd w-pan">PANUOZZO</div>
-          </Outline>
         </Stage>
       </div>
 
