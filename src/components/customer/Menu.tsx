@@ -151,34 +151,51 @@ function Desserts({ section, n }: { section: MenuSection; n: number }) {
 }
 
 // The printed menu, set on cream paper. Consecutive list sections (Coffee,
-// Bakery, Drinks) sit side by side as columns.
-export default function Menu({ sections }: { sections: MenuSection[] }) {
-  const out: React.ReactNode[] = [];
+// Bakery, Drinks) sit side by side as columns. `breaks` drops a full-width
+// feature band in before or after a section, splitting the paper around it.
+export default function Menu({
+  sections,
+  breaks = {},
+}: {
+  sections: MenuSection[];
+  breaks?: Record<string, React.ReactNode>;
+}) {
+  const parts: React.ReactNode[] = [];
+  let out: React.ReactNode[] = [];
   let cols: React.ReactNode[] = [];
   const flush = () => {
     if (cols.length) out.push(<div className={`cols n${cols.length}`} key={`c${out.length}`}>{cols}</div>);
     cols = [];
   };
+  const cut = (band: React.ReactNode, key: string) => {
+    flush();
+    if (out.length) parts.push(<div className={`paper-in${parts.length ? ' cont' : ''} brk`} key={`p${key}`}>{out}</div>);
+    out = [];
+    parts.push(<div className="ilude" key={key}>{band}</div>);
+  };
+  out.push(
+    <div className="paper-head" data-reveal key="head">
+      <span className="caps">Menu N° 01</span>
+      <h2 className="paper-t">The Menu</h2>
+      <p className="paper-s">Everything made to order at the counter.</p>
+    </div>,
+  );
   sections.forEach((s, idx) => {
     const n = idx + 1;
+    if (breaks[`before:${s.slug}`]) cut(breaks[`before:${s.slug}`], `b-${s.slug}`);
     if (s.slug === 'panuozzi') (flush(), out.push(<Panuozzi key={s.slug} section={s} n={n} />));
     else if (s.layout_hint === 'grid') (flush(), out.push(<Extras key={s.slug} section={s} n={n} />));
     else if (s.layout_hint === 'feature') (flush(), out.push(<Desserts key={s.slug} section={s} n={n} />));
     else cols.push(<List key={s.slug} section={s} n={n} />);
+    if (breaks[`after:${s.slug}`]) cut(breaks[`after:${s.slug}`], `a-${s.slug}`);
   });
   flush();
+  if (out.length) parts.push(<div className={`paper-in${parts.length ? ' cont' : ''}`} key="pend">{out}</div>);
 
   return (
     <div className="paper" id="menu">
       <MenuIndex items={sections.map((s) => ({ slug: s.slug, title: s.title }))} />
-      <div className="paper-in">
-        <div className="paper-head" data-reveal>
-          <span className="caps">Menu N° 01</span>
-          <h2 className="paper-t">The Menu</h2>
-          <p className="paper-s">Everything made to order at the counter.</p>
-        </div>
-        {out}
-      </div>
+      {parts}
     </div>
   );
 }

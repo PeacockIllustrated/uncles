@@ -4,6 +4,7 @@ import Story from '@/components/customer/Story';
 import Menu from '@/components/customer/Menu';
 import Visit from '@/components/customer/Visit';
 import SiteFooter from '@/components/customer/SiteFooter';
+import { BuongiornoBand, DolceBand, TreBand } from '@/components/customer/Bands';
 import { getMenu, getNews, getSettings } from '@/lib/menu';
 import { restaurantJsonLd } from '@/lib/seo';
 
@@ -22,11 +23,12 @@ export default async function Home() {
 
   return (
     <main className="site">
-      <Hero sections={sections} hours={(settings.opening_hours ?? null) as Record<string, string> | null} />
+      <Hero hours={(settings.opening_hours ?? null) as Record<string, string> | null} />
       <NewsBar news={news} />
       <Story items={signature} />
-      <Menu sections={sections} />
+      <Menu sections={sections} breaks={{ 'after:panuozzi': <TreBand />, 'before:desserts': <DolceBand /> }} />
       <Visit settings={settings} />
+      <BuongiornoBand />
       <SiteFooter settings={settings} sections={sections} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>

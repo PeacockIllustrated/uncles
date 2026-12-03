@@ -2,7 +2,8 @@
    UNCLE'S customer site
    Idea: an Italian deli front. Striped mallard and cream awning,
    gilded sign on a mallard fascia, the menu printed on cream paper.
-   Locked tokens live in globals.css. No outlined text anywhere.
+   Locked tokens live in globals.css. Outlined type appears only in the
+   feature bands, masked to the food photo (see Feature.tsx).
    ===================================================== */
 
 :root {
@@ -315,17 +316,7 @@
   }
 }
 
-/* ---------- hero ---------- */
-.hero {
-  overflow-x: clip;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(48px, 7vw, 104px) var(--g) clamp(64px, 8vw, 120px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
-}
+/* ---------- shared hero bits ---------- */
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -336,31 +327,6 @@
   width: 5px;
   height: 5px;
 }
-.hero-word {
-  margin: 18px 0 0;
-  font-weight: 700;
-  font-size: clamp(72px, 9.4vw, 136px);
-  white-space: nowrap;
-  line-height: 0.88;
-  letter-spacing: 0.03em;
-  animation: up 0.8s var(--ease) both;
-}
-.hero-kind {
-  margin-top: 14px;
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(26px, 3vw, 40px);
-  color: var(--cream);
-  animation: up 0.8s var(--ease) 0.08s both;
-}
-.hero-lede {
-  margin-top: 22px;
-  max-width: 30em;
-  font-size: clamp(19px, 1.6vw, 22px);
-  line-height: 1.5;
-  color: var(--cream-soft);
-  animation: up 0.8s var(--ease) 0.14s both;
-}
 .hero-cta {
   margin-top: 34px;
   display: flex;
@@ -368,152 +334,8 @@
   flex-wrap: wrap;
   animation: up 0.8s var(--ease) 0.2s both;
 }
-.hero-tag {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid var(--gold-faint);
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-  max-width: 30em;
-}
-
-/* the printed menu card on the counter */
-.card-stack {
-  position: relative;
-  display: block;
-  text-decoration: none;
-  color: var(--ink);
-  animation: card 0.9s var(--ease) 0.1s both;
-}
-.card-back {
-  position: absolute;
-  inset: 0;
-  background: var(--paper-2);
-  transform: rotate(4deg) translate(10px, 8px);
-  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.6);
-}
-.card {
-  position: relative;
-  background: var(--paper);
-  padding: clamp(26px, 3.2vw, 44px);
-  transform: rotate(-2deg);
-  transition: transform 0.5s var(--ease);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.65);
-}
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(138, 107, 62, 0.5);
-  pointer-events: none;
-}
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(138, 107, 62, 0.22);
-  pointer-events: none;
-}
-.card-stack:hover .card {
-  transform: rotate(0deg) translateY(-4px);
-}
-.card-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.card-head .caps {
-  color: var(--gold-ink);
-  font-size: 10px;
-}
-.card-brand {
-  font-weight: 700;
-  font-size: clamp(40px, 4.4vw, 58px);
-  letter-spacing: 0.06em;
-  line-height: 1;
-  color: var(--ink);
-}
-.card-rule {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--gold-ink);
-  margin: 6px 0 10px;
-}
-.card-rule i {
-  width: 48px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
-}
-.card-rows {
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
-}
-.card-rows li {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 11px 0;
-  border-top: 1px solid var(--rule);
-  font-weight: 600;
-  font-size: clamp(18px, 1.6vw, 22px);
-}
-.card-from {
-  white-space: nowrap;
-  font-weight: 600;
-}
-.card-from small {
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-  margin-right: 4px;
-}
-.card-foot {
-  margin-top: 16px;
-  text-align: center;
-  color: var(--gold-ink);
-  font-size: 9px;
-  letter-spacing: 0.24em;
-}
-
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .hero-sign {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero-cta {
-    justify-content: center;
-  }
-  .hero-tag {
-    display: none;
-  }
-  .card-stack {
-    width: min(100%, 440px);
-    margin: 12px auto 0;
-  }
-}
-
 @keyframes up {
   from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes card {
-  from { opacity: 0; transform: translateY(30px) rotate(3deg); }
   to { opacity: 1; transform: none; }
 }
 
@@ -1454,7 +1276,11 @@
 }
 @media (max-width: 480px) {
   .foot-in {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foot-line {
+    flex-wrap: wrap;
+    white-space: normal;
   }
 }
 
@@ -1612,3 +1438,565 @@
 .open-now.on i { background: #7fbf8e; box-shadow: 0 0 0 4px rgba(127, 191, 142, 0.18); }
 .visit .open-now { margin: -14px 0 26px; }
 .visit-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* =====================================================
+   Feature bands, after the Instagram set.
+   A .stage is a size container: every coordinate inside is in cqw, so the
+   word, the cutout and the masked outline scale as one piece.
+   ===================================================== */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  container-type: inline-size;
+}
+.wd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--serif);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.wd em {
+  font-style: italic;
+}
+.cut {
+  position: absolute;
+  left: calc(var(--x) * 1cqw);
+  top: calc(var(--y) * 1cqw);
+  width: calc(var(--w) * 1cqw);
+  aspect-ratio: var(--cr);
+}
+.cut img {
+  filter: drop-shadow(0 3cqw 3cqw rgba(0, 0, 0, 0.5));
+}
+/* the outline copy, cut to the food's alpha at the exact box of .cut */
+.ol {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: calc(var(--w) * 1cqw) auto;
+  mask-size: calc(var(--w) * 1cqw) auto;
+  -webkit-mask-position: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
+  mask-position: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
+}
+.ol .wd,
+.ol .wd em {
+  color: transparent;
+  -webkit-text-stroke: max(1px, var(--sw, 0.22cqw)) var(--sc, var(--cream));
+}
+
+/* lockup: UNCLE'S over a small caps line between diamonds */
+.lock {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: var(--gold);
+  font-weight: 400;
+}
+.lock b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--ls, 48px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em;
+}
+.lock-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin-top: 0.8em;
+  padding-left: 0.42em;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: max(9px, min(calc(var(--ls, 48px) * 0.2), 13px));
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lock-sub .dia {
+  width: 0.55em;
+  height: 0.55em;
+}
+.lock-sm {
+  --ls: clamp(40px, 4.4vw, 56px);
+}
+.lock-ink {
+  color: var(--ink);
+}
+.fb-buon .lock {
+  align-items: flex-start;
+}
+
+/* hairline frame with diamonds top and bottom */
+.fr {
+  position: absolute;
+  inset: clamp(12px, 2.4vw, 34px);
+  border: 1px solid rgba(199, 160, 106, 0.5);
+  pointer-events: none;
+}
+.fr::before,
+.fr::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.fr::after {
+  top: 100%;
+}
+
+/* ---------- hero ---------- */
+.hero2 {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #000 0, #000 62vw, var(--green-deep) 100vw);
+}
+.st-bg {
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 99%);
+}
+.st-hero .cut img {
+  filter: none;
+}
+.st-eyebrow {
+  position: absolute;
+  top: 3.2cqw;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold);
+  font-size: max(10px, 1.25cqw);
+}
+.w-pan {
+  top: 7.6cqw;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16.4cqw;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  --sw: 0.2cqw;
+}
+.hero2-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--g) clamp(56px, 8vw, 96px);
+  margin-top: -2vw;
+}
+.lock-hero {
+  --ls: clamp(60px, 17vw, 120px);
+  animation: up 0.8s var(--ease) both;
+}
+.lock-hero b {
+  background: var(--gild);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero2-lede {
+  margin-top: 22px;
+  max-width: 28em;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: var(--cream-soft);
+  animation: up 0.8s var(--ease) 0.1s both;
+}
+.hero2 .hero-cta {
+  justify-content: center;
+  margin-top: 28px;
+}
+.hero2 .open-now {
+  margin-top: 22px;
+}
+@media (min-width: 960px) {
+  .hero2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(60vw, 960px);
+    align-items: center;
+    min-height: calc(100svh - var(--nav-h));
+    background:
+      linear-gradient(180deg, transparent 82%, var(--green-deep)),
+      linear-gradient(90deg, var(--green-deep) 8%, #020504 46%, #000 62%);
+  }
+  .hero2-stage {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .st-bg {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 90%, transparent),
+      linear-gradient(180deg, #000 72%, transparent 99%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 90%, transparent),
+      linear-gradient(180deg, #000 72%, transparent 99%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .hero2-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: flex-start;
+    text-align: left;
+    margin: 0;
+    padding: 40px 0 40px max(var(--g), calc((100vw - var(--max)) / 2 + var(--g)));
+  }
+  .hero2 .hero-cta {
+    justify-content: flex-start;
+  }
+  .lock-hero {
+    --ls: clamp(68px, 6.4vw, 108px);
+  }
+}
+
+/* ---------- bands ---------- */
+.fb {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(64px, 9vw, 130px) 0;
+}
+.fb-green {
+  background: radial-gradient(90% 70% at 50% 45%, #1d3a2d, var(--green-base) 60%, var(--green-deep));
+  color: var(--cream);
+}
+.fb-cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+.fb-cream .fr {
+  border-color: rgba(19, 36, 29, 0.3);
+}
+.fb-paper {
+  background: radial-gradient(60% 50% at 70% 55%, rgba(199, 160, 106, 0.26), transparent 70%), var(--paper);
+  color: var(--ink);
+}
+.fb-cream .caps,
+.fb-paper .caps {
+  color: #1c4434;
+}
+.fb-in {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 calc(var(--g) + 8px);
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.fb-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.fb-rule {
+  display: block;
+  width: 84px;
+  height: 1px;
+  margin: 24px 0;
+  background: var(--gold);
+  opacity: 0.8;
+}
+.fb-line {
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 50px);
+  line-height: 1.08;
+  max-width: 13em;
+  text-wrap: balance;
+}
+.fb-body {
+  margin-top: 16px;
+  max-width: 26em;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--cream-soft);
+}
+.fb-caps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  color: var(--gold);
+}
+.fb .link-arrow {
+  margin-top: 26px;
+}
+.fb-paper .link-arrow,
+.fb-cream .link-arrow {
+  color: var(--ink);
+  border-color: var(--gold-ink);
+}
+
+/* TRE */
+.w-tre {
+  top: 2.5cqw;
+  text-align: center;
+  font-weight: 700;
+  font-size: 52cqw;
+  color: var(--gold);
+  --sw: 0.28cqw;
+}
+.fb-tre .fb-art {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+.fb-lock-side {
+  display: none;
+}
+
+/* DOLCE */
+.w-dolce {
+  top: 3cqw;
+  left: 3cqw;
+  right: auto;
+  font-weight: 700;
+  font-size: 32cqw;
+  line-height: 0.84;
+  color: var(--gold);
+  --sw: 0.26cqw;
+}
+.fb-dolce .fb-art {
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+.fb-dolce .lock {
+  margin-top: 44px;
+}
+
+/* Buongiorno */
+.fb-buon .fb-in {
+  align-items: end;
+}
+.fb-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--gold);
+}
+.w-buon {
+  top: 1cqw;
+  left: 5cqw;
+  right: auto;
+  font-weight: 600;
+  font-size: 19cqw;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  --sw: 0.2cqw;
+  --sc: var(--ink);
+}
+.w-buon em {
+  font-weight: 500;
+  color: #1c4434;
+}
+.st-buon .cut img {
+  filter: drop-shadow(0 3cqw 3cqw rgba(19, 36, 29, 0.32));
+}
+.fb-buon .fb-copy {
+  align-items: flex-start;
+  text-align: left;
+}
+.fb-place {
+  font-weight: 600;
+  font-size: clamp(50px, 7vw, 96px);
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.fb-addr {
+  margin-top: 22px;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--ink-soft);
+}
+.fb-foot {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gold);
+}
+.fb-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Tiramisu: the photo's right edge is a hard crop, so it runs flush to the
+   viewport edge */
+.w-tira {
+  top: 1cqw;
+  text-align: center;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 27cqw;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  --sw: 0.16cqw;
+  --sc: var(--ink);
+}
+.st-tira .cut img {
+  filter: drop-shadow(0 3cqw 3cqw rgba(19, 36, 29, 0.32));
+}
+.fb-tira .fb-art {
+  margin-right: calc(-1 * (var(--g) + 8px));
+}
+.fb-tira .fb-copy {
+  order: 2;
+}
+.fb-tira .fb-kicker {
+  border: 0;
+  padding: 0;
+  margin-bottom: 18px;
+}
+.fb-tira .lock {
+  margin-top: 40px;
+}
+
+/* Anatomy of a panuozzo */
+.fb-anat .fb-in {
+  justify-items: center;
+  text-align: center;
+}
+.anat2-h h2 {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: clamp(64px, 13vw, 150px);
+  line-height: 1;
+  color: var(--ink);
+}
+.anat2 {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 1080 / 1000;
+  container-type: inline-size;
+}
+.anat2-img {
+  position: absolute;
+  left: 10.185cqw;
+  top: 17.59cqw;
+  width: 79.63cqw;
+  aspect-ratio: 1337 / 912;
+}
+.anat2-img img {
+  filter: drop-shadow(0 3cqw 3cqw rgba(19, 36, 29, 0.3));
+}
+.anat2-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.anat2-svg path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.anat2-svg circle {
+  fill: var(--gold);
+}
+.anat2-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.anat2-list li {
+  position: absolute;
+  width: 40cqw;
+  font-weight: 600;
+  font-size: max(18px, 3.7cqw);
+  line-height: 1.05;
+  color: var(--ink);
+  text-align: left;
+}
+.anat2-list .caps {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+.a-tl { left: 3.7cqw; top: 0; }
+.a-tr { right: 3.7cqw; top: 0; text-align: right !important; }
+.a-bl { left: 3.7cqw; top: 79.6cqw; }
+.a-br { right: 3.7cqw; top: 79.6cqw; text-align: right !important; }
+
+/* the menu paper, split around a band */
+.paper-in.cont {
+  padding-top: 0;
+}
+.paper-in.brk {
+  padding-bottom: clamp(64px, 8vw, 110px);
+}
+
+@media (min-width: 960px) {
+  .fb-tre .fb-in {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .fb-tre .fb-art {
+    max-width: none;
+  }
+  .fb-lock-top {
+    display: none;
+  }
+  .fb-lock-side {
+    display: inline-flex;
+  }
+  .fb-tre .fb-copy,
+  .fb-dolce .fb-copy,
+  .fb-tira .fb-copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero2-copy .lock,
+  .fb-copy .lock {
+    align-items: flex-start;
+  }
+  .fb-dolce .fb-in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .fb-dolce .fb-art {
+    max-width: 520px;
+    justify-self: end;
+  }
+  .fb-buon .fb-in {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+  .fb-buon .fb-kicker {
+    grid-column: 1 / -1;
+  }
+  .fb-tira .fb-in {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .fb-tira .fb-copy {
+    order: 0;
+  }
+  .fb-tira .fb-art {
+    margin-right: calc(-1 * (var(--g) + 8px + max(0px, (100vw - var(--max)) / 2)));
+  }
+}
