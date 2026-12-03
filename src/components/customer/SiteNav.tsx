@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Awning from './Awning';
 
 const LINKS = [
   { href: '/#menu', label: 'Menu', match: '/' },
@@ -27,7 +26,6 @@ export default function SiteNav() {
 
   return (
     <>
-      <Awning />
       <header className={`nav${open ? ' open' : ''}`}>
         <div className="nav-in">
           <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>

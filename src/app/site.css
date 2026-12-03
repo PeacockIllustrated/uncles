@@ -129,28 +129,9 @@
   transform: none;
 }
 
-/* ---------- awning ---------- */
-.awning {
-  position: relative;
-  z-index: 70;
-  height: 58px;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 45%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='58'><defs><linearGradient id='a' x1='0' x2='1'><stop offset='0' stop-color='%23CFC3AA'/><stop offset='.35' stop-color='%23EEE5D2'/><stop offset='1' stop-color='%23DDD1B8'/></linearGradient><linearGradient id='b' x1='0' x2='1'><stop offset='0' stop-color='%23172A21'/><stop offset='.4' stop-color='%232C4A3B'/><stop offset='1' stop-color='%231E352A'/></linearGradient></defs><rect width='44' height='40' fill='url(%23a)'/><rect x='44' width='44' height='40' fill='url(%23b)'/><path d='M0 40h44a22 16 0 0 1-44 0z' fill='url(%23a)'/><path d='M44 40h44a22 16 0 0 1-44 0z' fill='url(%23b)'/><path d='M0 39.5h88' stroke='%23C7A06A' stroke-opacity='.7'/></svg>") repeat-x 0 0 / 88px 58px;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
-  margin-bottom: -16px;
-}
-@media (max-width: 700px) {
-  .awning {
-    height: 44px;
-    background-size: auto, 66px 44px;
-    margin-bottom: -12px;
-  }
-}
-
 /* ---------- nav ---------- */
 .nav {
-  padding-top: 16px;
+  border-top: 2px solid var(--gold);
   position: sticky;
   top: 0;
   z-index: 60;
@@ -753,7 +734,7 @@
 
 .mindex {
   position: sticky;
-  top: calc(var(--nav-h) + 17px);
+  top: calc(var(--nav-h) + 3px);
   z-index: 40;
   background: var(--paper-2);
   border-bottom: 1px solid var(--rule);
@@ -1492,7 +1473,7 @@
 
 /* ---------- polish ---------- */
 .msec { scroll-margin-top: calc(var(--nav-h) + 80px); }
-#menu { scroll-margin-top: calc(var(--nav-h) + 17px); }
+#menu { scroll-margin-top: calc(var(--nav-h) + 3px); }
 @media (max-width: 700px) {
   .card-foot { font-size: 8px; letter-spacing: 0.18em; white-space: nowrap; }
   .anat-tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
@@ -1507,4 +1488,105 @@
 @media (min-width: 901px) and (max-width: 1180px) {
   .foot-line { white-space: normal; flex-direction: column; align-items: flex-start; gap: 6px; }
   .foot-line .dia { display: none; }
+}
+
+/* ---------- menu backing: cards, green names, mallard price blocks ---------- */
+.paper {
+  --card: #f6f0e3;
+  --card-line: rgba(19, 36, 29, 0.12);
+  --green-ink: #1c4434;
+  --zebra: rgba(28, 68, 52, 0.045);
+}
+.mh-t { color: var(--green-ink); }
+
+/* panuozzi: each one its own card */
+.pz-row {
+  margin-top: 14px;
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.6vw, 34px);
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 24px -18px rgba(19, 36, 29, 0.5);
+}
+.pz-name { color: var(--green-ink); }
+.pz-prices {
+  border: 0;
+  background: var(--green-base);
+  outline: 1px solid var(--gold-line);
+  outline-offset: -5px;
+}
+.pz-p { padding: 16px 6px; }
+.pz-p + .pz-p { border-left: 1px solid var(--gold-faint); }
+.pz-l { color: var(--gold); }
+.pz-a { color: var(--cream); }
+[data-size='classico'] .pz-p[data-s='classico'],
+[data-size='grande'] .pz-p[data-s='grande'] {
+  background: #1f3a2e;
+}
+
+/* coffee, bakery, drinks: panels */
+.msec.col {
+  padding: 26px clamp(18px, 2vw, 28px) 14px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-top: 4px solid var(--green-base);
+  box-shadow: 0 10px 24px -18px rgba(19, 36, 29, 0.5);
+}
+.lr li {
+  padding: 12px 10px;
+  border-bottom: 0;
+}
+.lr li:nth-child(odd) { background: var(--zebra); }
+.lr-n { color: var(--ink); }
+.lr-a { color: var(--green-ink); font-weight: 700; }
+@media (max-width: 1000px) {
+  .cols, .cols.n2 { gap: 18px; }
+}
+
+/* extras: two panels */
+.ex > div {
+  padding: 4px clamp(16px, 2vw, 24px) 12px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-top: 4px solid var(--green-base);
+}
+.ex-r {
+  padding: 12px 10px;
+  border-bottom: 0;
+}
+.ex-r:not(.ex-h):nth-child(even) { background: var(--zebra); }
+.ex-h { padding: 16px 10px 8px; }
+.ex-a { color: var(--green-ink); font-weight: 700; }
+@media (max-width: 760px) {
+  .ex { gap: 0; }
+  .ex > div + div { border-top: 0; }
+}
+
+/* desserts: cards with a mallard price tag */
+.ds-c {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-top: 4px solid var(--green-base);
+  box-shadow: 0 10px 24px -18px rgba(19, 36, 29, 0.5);
+}
+.ds-n { color: var(--green-ink); }
+.ds-f { align-items: center; }
+.ds-a {
+  margin-left: auto;
+  padding: 6px 14px 8px;
+  background: var(--green-base);
+  color: var(--cream);
+  font-size: 26px;
+  line-height: 1;
+  outline: 1px solid var(--gold-line);
+  outline-offset: -4px;
+}
+.cols { margin-top: clamp(56px, 7vw, 96px); }
+.msec.col .mh-t { font-size: clamp(20px, 1.7vw, 26px); }
+.msec.col .mh-n { font-size: 34px; }
+.msec.col .mh { min-height: 70px; }
+.lr-n, .lr-a { font-size: clamp(18px, 1.45vw, 20px); }
+@media (max-width: 1000px) {
+  .cols { margin-top: clamp(40px, 6vw, 72px); }
+  .msec.col .mh { min-height: 0; }
 }
