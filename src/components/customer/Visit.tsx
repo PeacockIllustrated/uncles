@@ -1,6 +1,7 @@
 import type { Settings } from '@/lib/types';
 import { hoursRows, mapQuery } from '@/lib/menu';
 import { Diamond } from './Ornaments';
+import OpenNow from './OpenNow';
 
 // Find us: place, hours, contact, and a mallard-tinted map. Only shows what
 // Roma has filled in on the settings page.
@@ -18,6 +19,7 @@ export default function Visit({ settings, heading = 'Find us' }: { settings: Set
           North Shields
           <span>{settings.postcode ?? 'NE30'}</span>
         </h2>
+        <OpenNow hours={(settings.opening_hours ?? null) as Record<string, string> | null} />
 
         <dl className="visit-info">
           {address.length ? (
@@ -66,9 +68,19 @@ export default function Visit({ settings, heading = 'Find us' }: { settings: Set
           ) : null}
         </dl>
 
-        <a className="btn" href={mapsLink} target="_blank" rel="noopener">
-          Open in Google Maps <Diamond />
-        </a>
+        <div className="visit-cta">
+          <a className="btn solid" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`} target="_blank" rel="noopener">
+            Get directions
+          </a>
+          {settings.phone ? (
+            <a className="btn" href={`tel:${settings.phone.replace(/\s+/g, '')}`}>
+              Call us
+            </a>
+          ) : null}
+          <a className="btn" href={mapsLink} target="_blank" rel="noopener">
+            Google Maps <Diamond />
+          </a>
+        </div>
       </div>
 
       <div className="visit-map" data-reveal>

@@ -5,8 +5,9 @@ import SiteFooter from '@/components/customer/SiteFooter';
 import { getMenu, getSettings } from '@/lib/menu';
 
 export const metadata: Metadata = {
-  title: "Visit · Uncle's Panuozzo & Sandwiches",
-  description: "Find Uncle's in North Shields, NE30. Opening hours and how to get in touch.",
+  title: 'Find us, opening hours and contact',
+  description: "Find Uncle's in North Shields: address, opening hours, phone and directions to our panuozzo and sandwich shop.",
+  alternates: { canonical: '/contact' },
 };
 
 export const revalidate = 300;

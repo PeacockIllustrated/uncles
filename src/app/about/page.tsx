@@ -6,8 +6,9 @@ import SiteFooter from '@/components/customer/SiteFooter';
 import { getMenu, getSettings } from '@/lib/menu';
 
 export const metadata: Metadata = {
-  title: "Our story · Uncle's Panuozzo & Sandwiches",
-  description: 'A family-run Italian kitchen in North Shields. Panuozzo and sandwiches, baked fresh every day.',
+  title: 'Our story',
+  description: "The story of Uncle's, a family-run Italian kitchen in North Shields baking panuozzo fresh through the day.",
+  alternates: { canonical: '/about' },
 };
 
 export const revalidate = 300;

@@ -5,8 +5,9 @@ import SiteFooter from '@/components/customer/SiteFooter';
 import { getMenu, getSettings } from '@/lib/menu';
 
 export const metadata: Metadata = {
-  title: "Family · Uncle's Panuozzo & Sandwiches",
-  description: 'The family behind Uncle\'s in North Shields.',
+  title: 'The family',
+  description: "Meet the family behind Uncle's, the Italian panuozzo and sandwich shop in North Shields.",
+  alternates: { canonical: '/team' },
 };
 
 // Placeholder team content. Replace names, roles, lines (and later photos) with
