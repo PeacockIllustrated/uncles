@@ -28,9 +28,8 @@ async function logAudit(
 }
 
 function refresh() {
-  // Customer site is force-dynamic, but revalidate keeps any cached views fresh.
-  revalidatePath('/');
-  revalidatePath('/admin', 'layout');
+  // Customer pages are cached (ISR). Any admin change refreshes every page.
+  revalidatePath('/', 'layout');
 }
 
 // ---- Prices --------------------------------------------------------------

@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from 'next/font/google';
 import AmbientBackground from '@/components/customer/AmbientBackground';
 import SiteNav from '@/components/customer/SiteNav';
 import Reveal from '@/components/customer/Reveal';
+import MobileBar from '@/components/customer/MobileBar';
 import './globals.css';
 import './site.css';
 
@@ -16,7 +17,7 @@ const display = Cormorant_Garamond({
 
 const sans = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AmbientBackground />
         <SiteNav />
         <Reveal />
+        <MobileBar />
         {children}
       </body>
     </html>

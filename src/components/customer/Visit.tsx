@@ -1,6 +1,6 @@
 import type { Settings } from '@/lib/types';
 import { hoursRows, mapQuery } from '@/lib/menu';
-import { Band, Diamond } from './Ornaments';
+import { Diamond } from './Ornaments';
 
 // Find us: place, hours, contact, and a mallard-tinted map. Only shows what
 // Roma has filled in on the settings page.
@@ -11,9 +11,9 @@ export default function Visit({ settings, heading = 'Find us' }: { settings: Set
   const address = [settings.address_line1, settings.address_line2].filter(Boolean);
 
   return (
-    <section className="visit wrap" id="visit">
+    <section className="visit" id="visit">
       <div className="visit-text" data-reveal>
-        <Band className="band-left">{heading}</Band>
+        <span className="caps gold">{heading}</span>
         <h2 className="visit-place">
           North Shields
           <span>{settings.postcode ?? 'NE30'}</span>
@@ -72,10 +72,6 @@ export default function Visit({ settings, heading = 'Find us' }: { settings: Set
       </div>
 
       <div className="visit-map" data-reveal>
-        <span className="frame-c tl" />
-        <span className="frame-c tr" />
-        <span className="frame-c bl" />
-        <span className="frame-c br" />
         <iframe
           title={`Map of ${q}`}
           src={`https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`}

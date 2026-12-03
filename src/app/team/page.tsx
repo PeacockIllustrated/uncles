@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import PageHero from '@/components/customer/PageHero';
 import { Diamond } from '@/components/customer/Ornaments';
 import SiteFooter from '@/components/customer/SiteFooter';
+import { getMenu, getSettings } from '@/lib/menu';
 
 export const metadata: Metadata = {
-  title: "Team · Uncle's Panuozzo & Sandwiches",
+  title: "Family · Uncle's Panuozzo & Sandwiches",
   description: 'The family behind Uncle\'s in North Shields.',
 };
 
@@ -34,30 +35,32 @@ const TEAM: Member[] = [
   },
 ];
 
-export default function TeamPage() {
+export const revalidate = 300;
+
+export default async function TeamPage() {
+  const [settings, sections] = await Promise.all([getSettings(), getMenu()]);
   return (
     <main className="site">
-      <PageHero eyebrow="The family" title="Team" line="The same hands, morning to close" />
+      <PageHero eyebrow="The family" title="Family" line="The same hands, morning to close." />
 
-      <section className="intro wrap">
+      <section className="story"><div className="story-top">
         <div className="intro-lead" data-reveal>
-          <p className="intro-big">
+          <p className="story-big">
             Uncle&apos;s is family-run. The same hands bake the bread each morning, pull the coffee,
             and <em>look after the counter through the day.</em>
           </p>
         </div>
+        </div>
       </section>
 
-      <section className="team wrap">
-        {TEAM.map((member, i) => (
+      <section className="team">
+        {TEAM.filter((m) => !m.placeholder).map((member, i) => (
           <article
             className={`team-card${member.placeholder ? ' ph' : ''}`}
             key={member.name}
             data-reveal
             style={{ ['--d' as string]: `${i * 90}ms` }}
           >
-            <span className="dolce-dia l" aria-hidden="true" />
-            <span className="dolce-dia r" aria-hidden="true" />
             <div className="team-mono">{member.initial === '◆' ? <Diamond /> : member.initial}</div>
             <span className="caps">{member.role}</span>
             <h2 className="team-name">{member.name}</h2>
@@ -66,7 +69,7 @@ export default function TeamPage() {
         ))}
       </section>
 
-      <SiteFooter />
+      <SiteFooter settings={settings} sections={sections} />
     </main>
   );
 }

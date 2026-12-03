@@ -1,24 +1,19 @@
 import Hero from '@/components/customer/Hero';
-import Marquee from '@/components/customer/Marquee';
 import NewsBar from '@/components/customer/NewsBar';
-import Intro from '@/components/customer/Intro';
+import Story from '@/components/customer/Story';
 import Menu from '@/components/customer/Menu';
 import Visit from '@/components/customer/Visit';
 import SiteFooter from '@/components/customer/SiteFooter';
 import { getMenu, getNews, getSettings, hoursRows } from '@/lib/menu';
-import { formatPrice } from '@/lib/format';
 
-export const dynamic = 'force-dynamic';
+// Cached and rebuilt in the background; admin edits refresh it at once.
+export const revalidate = 300;
 
 export default async function Home() {
   const [settings, sections, news] = await Promise.all([getSettings(), getMenu(), getNews()]);
-
-  const pan = sections.find((s) => s.slug === 'panuozzi');
-  const signature = pan?.items.filter((i) => !i.is_feature) ?? [];
-  const prices = signature.flatMap((i) => i.sizes.map((s) => s.price_pence));
-  const fromPrice = prices.length ? formatPrice(Math.min(...prices)) : null;
-  const sizes = (signature[0]?.sizes.map((s) => s.size_label).filter(Boolean) as string[]) ?? [];
-  const names = (pan?.items ?? []).map((i) => i.name.toUpperCase());
+  const signature = (sections.find((s) => s.slug === 'panuozzi')?.items ?? [])
+    .filter((i) => !i.is_feature)
+    .map((i) => ({ slug: i.slug, name: i.name, description: i.description }));
 
   const hours = hoursRows(settings);
   const jsonLd = {
@@ -29,7 +24,9 @@ export default async function Home() {
     priceRange: '££',
     address: {
       '@type': 'PostalAddress',
-      ...(settings.address_line1 ? { streetAddress: [settings.address_line1, settings.address_line2].filter(Boolean).join(', ') } : {}),
+      ...(settings.address_line1
+        ? { streetAddress: [settings.address_line1, settings.address_line2].filter(Boolean).join(', ') }
+        : {}),
       addressLocality: 'North Shields',
       postalCode: settings.postcode ?? 'NE30',
       addressCountry: 'GB',
@@ -41,13 +38,12 @@ export default async function Home() {
 
   return (
     <main className="site">
-      <Hero tagline={settings.tagline} fromPrice={fromPrice} />
-      <Marquee words={names} />
+      <Hero sections={sections} />
       <NewsBar news={news} />
-      <Intro count={signature.length} sizes={sizes} />
+      <Story items={signature} />
       <Menu sections={sections} />
       <Visit settings={settings} />
-      <SiteFooter />
+      <SiteFooter settings={settings} sections={sections} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>
   );

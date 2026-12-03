@@ -32,7 +32,7 @@ export default function MenuIndex({ items }: { items: { slug: string; title: str
       <div className="mindex-bar" ref={bar}>
         {items.map((i, n) => (
           <a key={i.slug} href={`#${i.slug}`} data-slug={i.slug} className={active === i.slug ? 'on' : ''}>
-            <span className="mindex-n">0{n + 1}</span>
+            <span className="mindex-n">{["I","II","III","IV","V","VI","VII","VIII"][n] ?? n + 1}</span>
             {i.title}
           </a>
         ))}

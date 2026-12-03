@@ -5,7 +5,7 @@ import { Diamond } from './Ornaments';
 export default function NewsBar({ news }: { news: NewsPost[] }) {
   if (!news.length) return null;
   return (
-    <aside className="news wrap" data-reveal aria-label="News from Uncle's">
+    <aside className="news" data-reveal aria-label="News from Uncle's">
       <span className="caps news-label">From the counter</span>
       <div className="news-list">
         {news.map((n) => (

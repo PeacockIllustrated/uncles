@@ -3,28 +3,21 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Awning from './Awning';
 
 const LINKS = [
-  { href: '/', label: 'Menu' },
-  { href: '/about', label: 'About' },
-  { href: '/team', label: 'Team' },
-  { href: '/contact', label: 'Visit' },
+  { href: '/#menu', label: 'Menu', match: '/' },
+  { href: '/about', label: 'Our story', match: '/about' },
+  { href: '/team', label: 'Family', match: '/team' },
+  { href: '/contact', label: 'Visit', match: '/contact' },
 ];
 
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -34,50 +27,51 @@ export default function SiteNav() {
 
   return (
     <>
-      <header className={`nav${solid ? ' solid' : ''}${open ? ' open' : ''}`}>
-        <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
-          UNCLE&apos;S
-        </Link>
-        <nav className="nav-links" aria-label="Main">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={pathname === l.href ? 'on' : ''}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <span className="nav-place">North Shields · NE30</span>
-        <button
-          type="button"
-          className="nav-burger"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-          <span />
-        </button>
+      <Awning />
+      <header className={`nav${open ? ' open' : ''}`}>
+        <div className="nav-in">
+          <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
+            UNCLE&apos;S
+          </Link>
+          <nav className="nav-links" aria-label="Main">
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className={pathname === l.match ? 'on' : ''}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <span className="nav-place">North Shields</span>
+          <button
+            type="button"
+            className="nav-burger"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </header>
 
-      <div className={`sheetnav${open ? ' open' : ''}`} aria-hidden={!open}>
-        <div className="sheetnav-inner">
+      <div className={`sheet${open ? ' open' : ''}`} aria-hidden={!open}>
+        <nav className="sheet-links" aria-label="Mobile">
           {LINKS.map((l, i) => (
             <Link
               key={l.href}
               href={l.href}
               tabIndex={open ? 0 : -1}
-              className={pathname === l.href ? 'on' : ''}
-              style={{ transitionDelay: open ? `${120 + i * 70}ms` : '0ms' }}
+              className={pathname === l.match ? 'on' : ''}
+              style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }}
               onClick={() => setOpen(false)}
             >
-              <span className="sheetnav-num">0{i + 1}</span>
               {l.label}
             </Link>
           ))}
-        </div>
-        <div className="sheetnav-foot">
-          <span>Panuozzo &amp; Sandwiches</span>
+        </nav>
+        <div className="sheet-foot">
           <span className="dia" aria-hidden="true" />
-          <span>North Shields</span>
+          Panuozzo &amp; Sandwiches · North Shields
         </div>
       </div>
     </>

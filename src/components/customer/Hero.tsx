@@ -1,34 +1,31 @@
 import Link from 'next/link';
-import { Band, Diamond, Frame } from './Ornaments';
+import type { MenuSection } from '@/lib/types';
+import { formatPrice } from '@/lib/format';
+import { Diamond } from './Ornaments';
 
-const WORD = "UNCLE'S".split('');
+// The shop sign, gilded, beside the printed menu card lying on the counter.
+// The card's prices are the lowest live price in each section.
+export default function Hero({ sections }: { sections: MenuSection[] }) {
+  const rows = sections
+    .map((s) => {
+      // The sweet Dolce is not a signature panuozzo, so it doesn't set "from".
+      const items = s.slug === 'panuozzi' ? s.items.filter((i) => !i.is_feature) : s.items;
+      const p = items.flatMap((i) => i.sizes.map((z) => z.price_pence));
+      return p.length ? { slug: s.slug, title: s.title, from: Math.min(...p) } : null;
+    })
+    .filter(Boolean) as { slug: string; title: string; from: number }[];
 
-// The home opener doubles as the entrance moment: the rule draws, the diamond
-// pops, the letters of UNCLE'S rise one by one, the sub-line draws. CSS only.
-export default function Hero({ tagline, fromPrice }: { tagline: string | null; fromPrice: string | null }) {
   return (
     <section className="hero">
-      <Frame />
-      <div className="hero-markers caps">
-        <span>North Shields</span>
-        <span>Menu N° 01</span>
-      </div>
-
-      <div className="hero-inner">
-        <div className="hero-rule" aria-hidden="true">
-          <span className="hero-rule-line" />
-          <Diamond className="hero-rule-dia" />
-          <span className="hero-rule-line r" />
+      <div className="hero-sign">
+        <div className="hero-eyebrow caps">
+          <Diamond /> North Shields · NE30 <Diamond />
         </div>
-        <h1 className="hero-brand" aria-label="Uncle's">
-          {WORD.map((ch, i) => (
-            <span key={i} style={{ ['--i' as string]: i }} aria-hidden="true">
-              {ch}
-            </span>
-          ))}
-        </h1>
-        <Band className="hero-sub">Panuozzo &amp; Sandwiches</Band>
-        {tagline ? <p className="hero-tag">{tagline}</p> : null}
+        <h1 className="gild hero-word">UNCLE&apos;S</h1>
+        <p className="hero-kind">Panuozzo &amp; Sandwiches</p>
+        <p className="hero-lede">
+          Soft, oven-baked panuozzo from southern Italy, baked through the day and filled to order.
+        </p>
         <div className="hero-cta">
           <Link href="#menu" className="btn solid">
             See the menu
@@ -39,33 +36,32 @@ export default function Hero({ tagline, fromPrice }: { tagline: string | null; f
         </div>
       </div>
 
-      <div className="hero-foot">
-        {fromPrice ? (
-          <div className="hero-from">
-            <span className="caps">Signature panuozzi from</span>
-            <span className="hero-from-price">{fromPrice}</span>
+      <Link href="#menu" className="card-stack" aria-label="Jump to the full menu">
+        <span className="card-back" aria-hidden="true" />
+        <div className="card">
+          <div className="card-head">
+            <span className="caps">Menu N° 01</span>
+            <span className="card-brand">UNCLE&apos;S</span>
+            <span className="card-rule">
+              <i />
+              <Diamond />
+              <i />
+            </span>
           </div>
-        ) : (
-          <span />
-        )}
-        <a href="#menu" className="hero-scroll caps" aria-label="Scroll to the menu">
-          Scroll
-          <span className="hero-scroll-line" />
-        </a>
-        <div className="seal" aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <defs>
-              <path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-            </defs>
-            <text>
-              <textPath href="#seal-path" textLength="488">
-                FRESHLY BAKED DAILY ◆ PREMIUM INGREDIENTS ◆ NORTH SHIELDS ◆
-              </textPath>
-            </text>
-          </svg>
-          <span className="seal-mark">U</span>
+          <ul className="card-rows">
+            {rows.map((r) => (
+              <li key={r.slug}>
+                <span>{r.title}</span>
+                <span className="dots" />
+                <span className="card-from">
+                  <small>from</small> {formatPrice(r.from)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="card-foot caps">Freshly baked daily · Premium ingredients</div>
         </div>
-      </div>
+      </Link>
     </section>
   );
 }
