@@ -1,72 +1,36 @@
-import Link from 'next/link';
-import Splash from '@/components/customer/Splash';
+import Hero from '@/components/customer/Hero';
+import NewsBar from '@/components/customer/NewsBar';
+import Story from '@/components/customer/Story';
 import Menu from '@/components/customer/Menu';
-import { getSettings } from '@/lib/menu';
+import Visit from '@/components/customer/Visit';
+import SiteFooter from '@/components/customer/SiteFooter';
+import { BuongiornoBand, DolceBand, TreBand } from '@/components/customer/Bands';
+import { getMenu, getNews, getSettings } from '@/lib/menu';
+import { restaurantJsonLd } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Cached and rebuilt in the background; admin edits refresh it at once.
+export const revalidate = 300;
+
+export const metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
-  const settings = await getSettings();
+  const [settings, sections, news] = await Promise.all([getSettings(), getMenu(), getNews()]);
+  const signature = (sections.find((s) => s.slug === 'panuozzi')?.items ?? [])
+    .filter((i) => !i.is_feature)
+    .map((i) => ({ slug: i.slug, name: i.name, description: i.description }));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Restaurant',
-    name: "Uncle's Panuozzo & Sandwiches",
-    servesCuisine: 'Italian',
-    priceRange: '££',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'North Shields',
-      postalCode: settings.postcode ?? 'NE30',
-      addressCountry: 'GB',
-    },
-    ...(settings.phone ? { telephone: settings.phone } : {}),
-    url: 'https://uncles.onesign.io',
-  };
+  const jsonLd = restaurantJsonLd(settings, sections);
 
   return (
-    <>
-      <Splash />
-      <main className="stage">
-        <div className="top-markers">
-          <span>North Shields</span>
-          <span>Menu N° 01</span>
-        </div>
-
-        <header className="header">
-          <h1 className="brand">UNCLE&apos;S</h1>
-          <div className="sub">
-            <span className="sub-line" />
-            <span className="sub-diamond">◆</span>
-            <span className="sub-text">Panuozzo &amp; Sandwiches</span>
-            <span className="sub-diamond">◆</span>
-            <span className="sub-line right" />
-          </div>
-          {settings.tagline ? <p className="tagline">{settings.tagline}</p> : null}
-        </header>
-
-        <Menu />
-
-        <footer className="footer">
-          <div className="footer-brand">UNCLE&apos;S</div>
-          <div className="footer-sub">Panuozzo &amp; Sandwiches</div>
-          <div className="footer-trio">
-            Freshly Baked Daily<span className="footer-diamond">◆</span>Premium Ingredients
-            <br />
-            North Shields · NE30
-          </div>
-          <nav className="footer-nav">
-            <Link href="/about">About</Link>
-            <Link href="/team">Team</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
-        </footer>
-      </main>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-    </>
+    <main className="site">
+      <Hero hours={(settings.opening_hours ?? null) as Record<string, string> | null} />
+      <NewsBar news={news} />
+      <Story items={signature} />
+      <Menu sections={sections} breaks={{ 'after:panuozzi': <TreBand />, 'before:desserts': <DolceBand /> }} />
+      <Visit settings={settings} />
+      <BuongiornoBand />
+      <SiteFooter settings={settings} sections={sections} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </main>
   );
 }
