@@ -20,7 +20,14 @@ export function TreBand() {
             <div className="wd w-tre" aria-hidden="true">
               TRE
             </div>
-            <Cut drift={28} img={IMG.tre} place={TRE} alt="Three panuozzo halves, wrapped in Uncle's paper" sizes="(min-width: 960px) 32vw, 64vw" />
+            <Cut
+              drift={28}
+              img={IMG.tre}
+              place={TRE}
+              outline={<div className="wd w-tre">TRE</div>}
+              alt="Three panuozzo halves, wrapped in Uncle's paper"
+              sizes="(min-width: 960px) 32vw, 64vw"
+            />
           </Stage>
         </div>
         <div className="fb-copy" data-reveal>
@@ -52,7 +59,21 @@ export function DolceBand() {
               LC
               <br />E
             </div>
-            <Cut drift={24} img={IMG.cannolo} place={CANNOLO} alt="A cannolo from Uncle's" sizes="(min-width: 960px) 18vw, 41vw" />
+            <Cut
+              drift={24}
+              img={IMG.cannolo}
+              place={CANNOLO}
+              outline={
+                <div className="wd w-dolce">
+                  DO
+                  <br />
+                  LC
+                  <br />E
+                </div>
+              }
+              alt="A cannolo from Uncle's"
+              sizes="(min-width: 960px) 18vw, 41vw"
+            />
           </Stage>
         </div>
         <div className="fb-copy" data-reveal>
@@ -87,7 +108,20 @@ export function BuongiornoBand() {
               <em>giorno,</em>
               <span className="sr-only"> North Shields.</span>
             </h2>
-            <Cut drift={20} img={IMG.buongiorno} place={BUON} alt="Two panuozzo halves filled with mortadella and rocket" sizes="(min-width: 960px) 40vw, 68vw" />
+            <Cut
+              drift={20}
+              img={IMG.buongiorno}
+              place={BUON}
+              outline={
+                <div className="wd w-buon">
+                  Buon
+                  <br />
+                  <em>giorno,</em>
+                </div>
+              }
+              alt="Two panuozzo halves filled with mortadella and rocket"
+              sizes="(min-width: 960px) 40vw, 68vw"
+            />
           </Stage>
         </div>
         <div className="fb-copy" data-reveal>
@@ -129,7 +163,14 @@ export function TiramisuBand() {
             <div className="wd w-tira" aria-hidden="true">
               Tiramisu
             </div>
-            <Cut drift={28} img={IMG.tiramisu} place={TIRA} alt="Two tiramisu from Uncle's, dusted with cocoa" sizes="(min-width: 960px) 36vw, 65vw" />
+            <Cut
+              drift={28}
+              img={IMG.tiramisu}
+              place={TIRA}
+              outline={<div className="wd w-tira">Tiramisu</div>}
+              alt="Two tiramisu from Uncle's, dusted with cocoa"
+              sizes="(min-width: 960px) 36vw, 65vw"
+            />
           </Stage>
         </div>
       </div>
@@ -138,7 +179,7 @@ export function TiramisuBand() {
 }
 
 // Stage coordinates are a 1080 x 1000 artboard; the photo sits at 110,190.
-const S = 860 / IMG.anatomy.w;
+const S = 860 / IMG.stack.w;
 const pt = (x: number, y: number) => [110 + x * S, 190 + y * S] as const;
 const PARTS = [
   { n: '01', t: 'Baked fresh daily', dot: pt(230, 170), from: [250, 168], pos: 'tl' },
@@ -158,7 +199,12 @@ export function AnatomyBand() {
         </header>
         <div className="anat2" data-reveal>
           <div className="anat2-img">
-            <Image src="/social/anatomy.webp" alt="A panuozzo cut in half and stacked, showing the bread and fillings" fill sizes="(min-width: 1000px) 720px, 80vw" />
+            <Image
+              src="/social/stack.webp"
+              alt="A panuozzo cut in half and stacked, showing the bread and fillings"
+              fill
+              sizes="(min-width: 1000px) 720px, 80vw"
+            />
           </div>
           <svg className="anat2-svg" viewBox="0 0 1080 1000" aria-hidden="true">
             {PARTS.map((p) => (

@@ -291,6 +291,12 @@
     padding: 8px;
     background: var(--green-deep);
     border: 1px solid var(--gold-line);
+    transition: transform 0.5s var(--ease), opacity 0.4s;
+  }
+  .mbar.off {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
   }
   .mbar a {
     display: grid;
@@ -1409,6 +1415,52 @@
 .cut img {
   filter: drop-shadow(0 3cqw 3cqw rgba(0, 0, 0, 0.5));
 }
+/* motion variables, animated on the .stage and inherited by the word, the
+   food and the outline, so all three always agree */
+@property --wy { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --wo { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --fy { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --fs { syntax: '<number>'; inherits: true; initial-value: 1; }
+.wd {
+  transform: translate3d(0, var(--wy), 0);
+  opacity: var(--wo);
+}
+.cut {
+  transform: translate3d(0, calc(var(--fy) + var(--py, 0px)), 0) scale(var(--fs));
+  transform-origin: 50% 90%;
+}
+.cut[data-par] {
+  will-change: transform;
+}
+/* the outline: masked to the food inside the food's own box, then moved
+   back into stage coordinates by undoing the food's transform */
+.ol {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat;
+  mask: var(--m) 0 0 / 100% 100% no-repeat;
+}
+.ol-in {
+  position: absolute;
+  left: calc(var(--x) * -1cqw);
+  top: calc(var(--y) * -1cqw);
+  width: 100cqw;
+  height: 100%;
+  transform-origin: calc((var(--x) + var(--w) * 0.5) * 1cqw) calc((var(--y) + var(--w) * var(--r) * 0.9) * 1cqw);
+  transform: scale(calc(1 / var(--fs))) translate3d(0, calc(-1 * (var(--fy) + var(--py, 0px))), 0);
+}
+.ol .wd,
+.ol .wd em {
+  color: transparent;
+  -webkit-text-stroke: max(1px, var(--sw, 0.22cqw)) var(--sc, var(--cream));
+}
+.ol .w-tre { --sw: 0.28cqw; }
+.ol .w-dolce { --sw: 0.26cqw; }
+.ol .w-buon { --sw: 0.2cqw; --sc: var(--ink); }
+.ol .w-tira { --sw: 0.16cqw; --sc: var(--ink); }
+.ol .w-pan { --sw: 0.2cqw; }
+
 /* lockup: UNCLE'S over a small caps line between diamonds */
 .lock {
   display: inline-flex;
@@ -1475,51 +1527,104 @@
   top: 100%;
 }
 
-/* ---------- hero ---------- */
-.hero2 {
+/* ---------- hero ----------
+   One stage. Phone: the stage runs wider than the screen so the food bleeds
+   off both edges, the copy sits below. Desktop: the word spans the page, the
+   food sits right and the copy sits in the dark to its left. No photo
+   background, so the food can move without a ghost behind it. */
+.h3 {
   position: relative;
   overflow-x: clip;
-  background: linear-gradient(180deg, #000 0, #000 62vw, var(--green-deep) 100vw);
+  background:
+    radial-gradient(70% 50% at 50% 34%, rgba(29, 58, 45, 0.55), transparent 70%),
+    linear-gradient(180deg, #070c09 0%, #08100c 55%, var(--green-deep) 100%);
 }
-.st-bg {
-  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 99%);
-  mask-image: linear-gradient(180deg, #000 70%, transparent 99%);
+.h3-stage {
+  --ar: 100 / 90;
+  --bench: 79;
+  width: 122%;
+  margin-left: -11%;
 }
-.st-hero .cut img {
-  filter: none;
+.h3-food {
+  --x: 3;
+  --y: 20;
+  --w: 94;
 }
-.st-eyebrow {
+.h3-food img {
+  filter: drop-shadow(0 2.4cqw 2.4cqw rgba(0, 0, 0, 0.55));
+}
+.h3-glow {
   position: absolute;
-  top: 3.2cqw;
+  left: 10cqw;
+  right: 10cqw;
+  top: 14cqw;
+  height: 66cqw;
+  background: radial-gradient(closest-side, rgba(199, 160, 106, 0.16), rgba(199, 160, 106, 0.05) 60%, transparent);
+  pointer-events: none;
+}
+/* the counter the food sits on */
+.h3-bench {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--bench) * 1cqw);
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(232, 221, 199, 0.08), rgba(232, 221, 199, 0.02) 40%, transparent);
+  border-top: 1px solid rgba(199, 160, 106, 0.4);
+  -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 22%, #000 78%, transparent 96%);
+  mask-image: linear-gradient(90deg, transparent 4%, #000 22%, #000 78%, transparent 96%);
+  pointer-events: none;
+}
+.h3-shadow {
+  position: absolute;
+  left: 12cqw;
+  right: 12cqw;
+  top: calc((var(--bench) - 3) * 1cqw);
+  height: 6cqw;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+  pointer-events: none;
+}
+.h3-kick {
+  position: absolute;
+  top: 4cqw;
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   color: var(--gold);
-  font-size: max(10px, 1.25cqw);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+}
+.h3-kick i {
+  width: clamp(22px, 4cqw, 64px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.h3-kick .dia {
+  width: 5px;
+  height: 5px;
 }
 .w-pan {
-  top: 7.6cqw;
+  top: 8.6cqw;
   text-align: center;
   font-weight: 700;
-  font-size: 16.4cqw;
-  letter-spacing: 0.01em;
+  font-size: 14.6cqw;
+  letter-spacing: 0.005em;
   color: var(--cream);
 }
-.hero2-copy {
+.h3-copy {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0 var(--g) clamp(56px, 8vw, 96px);
-  margin-top: -2vw;
+  padding: 6px var(--g) clamp(56px, 8vw, 96px);
 }
 .lock-hero {
-  --ls: clamp(60px, 17vw, 120px);
-  animation: up 0.8s var(--ease) both;
+  --ls: clamp(58px, 16.5vw, 120px);
 }
 .lock-hero b {
   background: var(--gild);
@@ -1527,56 +1632,97 @@
   background-clip: text;
   color: transparent;
 }
-.hero2-lede {
-  margin-top: 22px;
-  max-width: 28em;
-  font-size: clamp(19px, 1.6vw, 22px);
-  line-height: 1.5;
+.h3-line {
+  margin-top: 18px;
+  max-width: 22em;
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.45;
   color: var(--cream-soft);
-  animation: up 0.8s var(--ease) 0.1s both;
+  text-wrap: balance;
 }
-.hero2 .hero-cta {
+.h3 .hero-cta {
+  margin-top: 26px;
   justify-content: center;
-  margin-top: 28px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 420px;
 }
-.hero2 .open-now {
-  margin-top: 22px;
+.h3 .hero-cta .btn {
+  flex: 1 1 0;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.h3 .open-now {
+  margin-top: 20px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--gold-faint);
+  font-size: 11px;
+  letter-spacing: 0.22em;
 }
 @media (min-width: 960px) {
-  .hero2 {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) min(60vw, 960px);
-    align-items: center;
-    min-height: calc(100svh - var(--nav-h));
+  .h3 {
     background:
-      linear-gradient(180deg, transparent 82%, var(--green-deep)),
-      linear-gradient(90deg, var(--green-deep) 8%, #020504 46%, #000 62%);
+      radial-gradient(48% 70% at 68% 40%, rgba(29, 58, 45, 0.6), transparent 72%),
+      linear-gradient(180deg, #070c09 0%, #08100c 60%, var(--green-deep) 100%);
   }
-  .hero2-stage {
-    grid-column: 2;
-    grid-row: 1;
+  .h3-in {
+    position: relative;
+    max-width: 1600px;
+    margin: 0 auto;
   }
-  .st-bg {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 90%, transparent),
-      linear-gradient(180deg, #000 72%, transparent 99%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 90%, transparent),
-      linear-gradient(180deg, #000 72%, transparent 99%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+  .h3-stage {
+    --ar: 100 / 55;
+    width: 100%;
+    margin: 0;
   }
-  .hero2-copy {
-    grid-column: 1;
-    grid-row: 1;
+  .h3-food {
+    --x: 41;
+    --y: 14;
+    --w: 54;
+  }
+  .h3-stage {
+    --bench: 48.6;
+  }
+  .h3-glow {
+    left: 38cqw;
+    right: 2cqw;
+    top: 6cqw;
+    height: 46cqw;
+  }
+  .h3-shadow {
+    left: 45cqw;
+    right: 8cqw;
+    height: 4cqw;
+    top: calc((var(--bench) - 2) * 1cqw);
+  }
+  .h3-bench {
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 50%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent 30%, #000 50%, #000 90%, transparent);
+  }
+  .h3-kick {
+    top: 2.2cqw;
+  }
+  .w-pan {
+    top: 4.4cqw;
+    font-size: 15.8cqw;
+  }
+  .h3-copy {
+    position: absolute;
+    left: max(var(--g), 6.5%);
+    top: 42%;
+    width: min(33%, 460px);
+    padding: 0;
     align-items: flex-start;
     text-align: left;
-    margin: 0;
-    padding: 40px 0 40px max(var(--g), calc((100vw - var(--max)) / 2 + var(--g)));
   }
-  .hero2 .hero-cta {
-    justify-content: flex-start;
+  .h3 .lock {
+    align-items: flex-start;
   }
   .lock-hero {
-    --ls: clamp(68px, 6.4vw, 108px);
+    --ls: clamp(64px, 6.2vw, 104px);
+  }
+  .h3 .hero-cta {
+    justify-content: flex-start;
   }
 }
 
@@ -1881,7 +2027,6 @@
     align-items: flex-start;
     text-align: left;
   }
-  .hero2-copy .lock,
   .fb-copy .lock {
     align-items: flex-start;
   }
@@ -2255,43 +2400,68 @@
   to { transform: rotate(45deg) scale(1); }
 }
 
-/* hero: the word and the food rise at different speeds, then the food drifts */
-.st-hero .w-pan {
-  animation: rise 1.3s var(--ease) 0.15s both;
+/* hero: a slow, staggered entrance. The food rises first, the word follows,
+   then the copy; afterwards the food breathes very slightly. */
+@keyframes h-food {
+  from { --fy: 5cqw; }
+  to { --fy: 0px; }
 }
-.st-hero .cut {
-  animation: lift 1.7s var(--ease) both;
+@keyframes h-word {
+  from { --wy: 5cqw; --wo: 0; }
+  to { --wy: 0px; --wo: 1; }
 }
-.st-hero .cut img {
-  transform-origin: 50% 85%;
-  animation: drift 16s ease-in-out 1.7s infinite alternate;
+@keyframes h-drift {
+  from { --fs: 1; }
+  to { --fs: 1.03; }
 }
-.st-eyebrow {
-  animation: rise 0.9s var(--ease) 0.5s both;
+.h3-stage {
+  animation:
+    h-food 2.6s var(--ease) both,
+    h-word 2.2s var(--ease) 0.45s both,
+    h-drift 14s ease-in-out 2.6s infinite alternate;
+}
+.h3-kick {
+  animation: rise 1.4s var(--ease) 1s both;
+}
+.h3-kick i {
+  animation: draw 1.6s var(--ease) 1.2s both;
+}
+.h3-kick i:first-child {
+  transform-origin: right;
+}
+.h3-kick i:last-child {
+  transform-origin: left;
+}
+.lock-hero b {
+  animation: rise 1.4s var(--ease) 0.9s both;
 }
 .lock-hero .lock-sub {
-  animation: rise 0.9s var(--ease) 0.25s both;
+  animation: rise 1.4s var(--ease) 1.1s both;
 }
 .lock-hero .lock-sub .dia,
-.hero-eyebrow .dia {
-  animation: pop 0.8s var(--ease) 0.8s both;
+.hero-eyebrow .dia,
+.h3-kick .dia {
+  animation: pop 1s var(--ease) 1.5s both;
+}
+.h3-line {
+  animation: rise 1.4s var(--ease) 1.25s both;
+}
+.h3 .hero-cta {
+  animation: rise 1.4s var(--ease) 1.4s both;
+}
+.h3 .open-now {
+  animation: rise 1.4s var(--ease) 1.6s both;
 }
 
-/* bands: cutouts drift with scroll, the word rises in behind them */
-.fb .cut {
-  transform: translate3d(0, var(--py, 0px), 0);
+/* bands: the word rises in behind the food once the band is on screen */
+.rv .fb-art .stage {
+  --wy: 7cqw;
+  --wo: 0;
+  transition: --wy 1.6s var(--ease) 0.2s, --wo 1.1s var(--ease) 0.2s;
 }
-.fb .cut[data-par] {
-  will-change: transform;
-}
-.rv .fb-art .wd {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1s var(--ease) 0.15s, transform 1.5s var(--ease) 0.15s;
-}
-.rv .fb-art.in .wd {
-  opacity: 1;
-  transform: none;
+.rv .fb-art.in .stage {
+  --wy: 0px;
+  --wo: 1;
 }
 .rv [data-reveal] .fb-rule {
   transform: scaleX(0);
@@ -2320,12 +2490,6 @@
 }
 .rv .soon-f[data-reveal].in .dia {
   transform: rotate(45deg) scale(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fb .cut {
-    transform: none;
-  }
 }
 
 @media (max-width: 959px) {
